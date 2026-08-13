@@ -126,6 +126,7 @@ export { nodesPhoenixPNG } from './generated/phoenixPNG.js';
 export { nodesPhykenNetworkPNG } from './generated/phyken-networkPNG.js';
 export { nodesPicassoPNG } from './generated/picassoPNG.js';
 export { nodesPichiuPNG } from './generated/pichiuPNG.js';
+export { nodesPilierDuotonePNG } from './generated/pilierDuotonePNG.js';
 export { nodesPilierLogoPNG } from './generated/pilierLogoPNG.js';
 export { nodesPilierWhiteOnBluePNG } from './generated/pilierWhiteOnBluePNG.js';
 export { nodesPlasmPNG } from './generated/plasmPNG.js';

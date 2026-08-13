@@ -7,7 +7,7 @@ import cssComponents from './components.js';
 import cssForm from './form.js';
 import cssMedia from './media.js';
 import cssSemantic from './semantic.js';
-import cssTheme from './theme.js';
+import cssTheme, { colorBrand, colorBtnBg, colorBtnTextDark, colorLink } from './theme.js';
 
 interface Props {
   uiHighlight?: string;
@@ -18,7 +18,7 @@ const FACTORS = [0.2126, 0.7152, 0.0722];
 const PARTS = [0, 2, 4];
 const VERY_DARK = 16;
 
-export const defaultHighlight = '#f19135';
+export const defaultHighlight = colorBrand;
 
 function getHighlight (uiHighlight: string | undefined): string {
   return (uiHighlight || defaultHighlight);
@@ -201,29 +201,29 @@ export default createGlobalStyle<Props>(({ uiHighlight }: Props) => `
     &:not(.isDisabled):not(.isIcon):not(.isBasic),
     &.withoutLink:not(.isDisabled) {
       .ui--Icon {
-        background: ${getHighlight(uiHighlight)};
-        color: ${getContrast(uiHighlight)};
+        background: ${colorBtnBg};
+        color: ${colorBtnTextDark};
       }
     }
 
     &.isBasic:not(.isDisabled):not(.isIcon):not(.isSelected) {
       &:not(.isReadOnly) {
-        box-shadow: 0 0 1px ${getHighlight(uiHighlight)};
+        box-shadow: 0 0 1px ${colorBtnBg};
       }
 
       .ui--Icon {
-        color: ${getHighlight(uiHighlight)};
+        color: ${colorLink};
       }
     }
 
     &.isSelected {
-      box-shadow: 0 0 1px ${getHighlight(uiHighlight)};
+      box-shadow: 0 0 1px ${colorBtnBg};
     }
 
     &:hover:not(.isDisabled):not(.isReadOnly),
     &.isSelected {
-      background: ${getHighlight(uiHighlight)};
-      color: ${getContrast(uiHighlight)};
+      background: ${colorBtnBg};
+      color: ${colorBtnTextDark};
       text-shadow: none;
 
       &:not(.isIcon),
@@ -240,25 +240,25 @@ export default createGlobalStyle<Props>(({ uiHighlight }: Props) => `
     &.withoutLink:not(.isDisabled) {
       &:hover {
         .ui--Icon {
-          color: ${getContrast(uiHighlight)};
+          color: ${colorBtnTextDark};
         }
       }
 
       .ui--Icon {
         background: transparent;
         color: inherit;
-        color: ${getHighlight(uiHighlight)};
+        color: ${colorLink};
       }
     }
   }
 
   .ui--Popup .ui--Button.isOpen:not(.isDisabled):not(.isReadOnly) {
-    background: ${getHighlight(uiHighlight)} !important;
-    color: ${getContrast(uiHighlight)} !important;
+    background: ${colorBtnBg} !important;
+    color: ${colorBtnTextDark} !important;
 
     .ui--Icon {
       background: transparent !important;
-      color: ${getContrast(uiHighlight)} !important;
+      color: ${colorBtnTextDark} !important;
     }
   }
 
@@ -313,13 +313,15 @@ export default createGlobalStyle<Props>(({ uiHighlight }: Props) => `
 
     .ui.primary.button,
     .ui.buttons .primary.button {
-      background: ${getHighlight(uiHighlight)};
+      background: ${colorBtnBg};
+      color: ${colorBtnTextDark};
 
       &.active,
       &:active,
       &:focus,
       &:hover {
-        background-color: ${getHighlight(uiHighlight)};
+        background-color: ${colorBtnBg};
+        color: ${colorBtnTextDark};
       }
     }
 

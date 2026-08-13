@@ -3,11 +3,11 @@
 
 import type { BareProps as Props } from '@polkadot/react-components/types';
 
-import React, { useMemo } from 'react';
+import React from 'react';
 
 import { AccountSidebar, styled } from '@polkadot/react-components';
-import GlobalStyle from '@polkadot/react-components/styles';
-import { useApi, useTheme } from '@polkadot/react-hooks';
+import GlobalStyle, { defaultHighlight } from '@polkadot/react-components/styles';
+import { useTheme } from '@polkadot/react-hooks';
 import Signer from '@polkadot/react-signer';
 
 import Content from './Content/index.js';
@@ -20,14 +20,9 @@ export const PORTAL_ID = 'portals';
 
 function Apps ({ className = '' }: Props): React.ReactElement<Props> {
   const { themeClassName } = useTheme();
-  const { apiEndpoint, isDevelopment } = useApi();
 
-  const uiHighlight = useMemo(
-    () => isDevelopment
-      ? undefined
-      : apiEndpoint?.ui.color,
-    [apiEndpoint, isDevelopment]
-  );
+  // the interface keeps a single brand colour, whichever chain we are connected to
+  const uiHighlight = defaultHighlight;
 
   return (
     <>

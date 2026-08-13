@@ -1,42 +1,66 @@
 // Copyright 2017-2026 @polkadot/react-components authors & contributors
 // SPDX-License-Identifier: Apache-2.0
 
+/* brand accent, soft yellow-green — the main colour of the application */
+export const colorBrand = '#C3D680';
+
+/* buttons, bright lime with dark green text */
+export const colorBtnBg = '#C6F24E';
+
+export const colorBtnTextDark = '#0F3D2E';
+
 /* default buttons, dark gray */
 export const colorBtnDefault = '#767778';
 
 export const colorBtnShadow = '#98999a';
 
-/* highlighted buttons, orange */
-export const colorBtnHighlight = '#f19135';
+/* highlighted buttons */
+export const colorBtnHighlight = colorBtnBg;
 
-/* primary buttons, blue */
-export const colorBtnPrimary = colorBtnDefault; // '#2e86ab';
+/* primary buttons */
+export const colorBtnPrimary = colorBtnBg;
 
 /* button text color */
-export const colorBtnText = '#f9f8f7';
+export const colorBtnText = colorBtnTextDark;
 
-export const colorLink = '#2e86ab';
+/* links, darkened brand green so it stays readable on light backgrounds */
+export const colorLink = '#5A7A22';
 
-export default `
-  .theme--dark,
-  .theme--light {
+/* links on the dark theme, where the brand accent itself reads best */
+export const colorLinkDark = colorBrand;
+
+function linkStyles (color: string): string {
+  return `
     a:not(.ui--Tab) {
-      color: ${colorLink};
+      color: ${color};
 
       &:hover,
       a:visited {
-        color: ${colorLink};
+        color: ${color};
       }
     }
 
     .ui--Button {
       &.isIcon:not(.isDisabled):not(.withoutLink):not(:hover) {
         .ui--Icon {
-          color: ${colorLink};
+          color: ${color};
         }
       }
     }
+  `;
+}
 
+export default `
+  .theme--light {
+    ${linkStyles(colorLink)}
+  }
+
+  .theme--dark {
+    ${linkStyles(colorLinkDark)}
+  }
+
+  .theme--dark,
+  .theme--light {
     .ui.modal > .header:not(.ui) {
       border-bottom-color: ${colorBtnDefault};
     }

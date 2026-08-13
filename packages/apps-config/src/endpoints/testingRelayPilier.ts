@@ -4,11 +4,9 @@
 // eslint-disable-next-line header/header
 import type { EndpointOption } from './types.js';
 
-
-import { nodesPilierWhiteOnBluePNG } from '../ui/logos/nodes/index.js';
+import { nodesPilierDuotonePNG } from '../ui/logos/nodes/index.js';
 
 const PILIER_TESTNET_GENESIS = '0x595907fed0aa5f3f92b51cd38cdef9c4134c9b743416e656f1481d1e7ff2a24d';
-
 
 // The available endpoints that will show in the dropdown. For the most part (with the exception of
 // Polkadot) we try to keep this to live chains only, with RPCs hosted by the community/chain vendor
@@ -25,12 +23,12 @@ export const testRelayPilier: EndpointOption = {
   isRelay: true,
   linked: [],
   providers: {
-    'Pilier Network': 'wss://rpc.test.pilier.net'
+    'Pilier Network': 'wss://rpc.pilier.dev'
   },
   teleport: [],
   text: 'Pilier Testnet',
   ui: {
-    color: '#3366aa',
-    logo: nodesPilierWhiteOnBluePNG
+    color: '#C3D680',
+    logo: nodesPilierDuotonePNG
   }
 };
